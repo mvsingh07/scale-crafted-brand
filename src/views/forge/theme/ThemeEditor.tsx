@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { supabase } from "@/lib/supabase";
 import type { EcosystemTheme } from "@/lib/supabase";
-import { ArrowLeft, Save, Sun, Moon } from "lucide-react";
+import { ArrowLeft, Save } from "lucide-react";
 
 // ── Defaults ──────────────────────────────────────────────────────────────────
 const DEFAULTS: Omit<EcosystemTheme, "id" | "username" | "created_at" | "updated_at"> = {
@@ -215,7 +215,7 @@ export default function ThemeEditor() {
             font_heading:    data.font_heading,
             font_body:       data.font_body,
             border_radius:   data.border_radius,
-            default_mode:    data.default_mode as "dark" | "light",
+            default_mode:    "dark",
           };
           setTheme(vals);
           originalRef.current = vals;
@@ -325,32 +325,6 @@ export default function ThemeEditor() {
 
         {/* Scrollable controls */}
         <div style={{ flex: 1, overflowY: "auto", padding: "16px 20px" }}>
-
-          {/* Default mode */}
-          <div style={{ marginBottom: 20 }}>
-            <label style={labelStyle}>Default Mode</label>
-            <div style={{ display: "flex", gap: 8 }}>
-              {(["dark", "light"] as const).map(m => (
-                <button
-                  key={m}
-                  onClick={() => set("default_mode", m)}
-                  style={{
-                    display: "flex", alignItems: "center", gap: 6,
-                    padding: "7px 16px",
-                    borderRadius: 8,
-                    border: `1px solid ${theme.default_mode === m ? "rgba(201,165,90,0.4)" : "rgba(255,255,255,0.08)"}`,
-                    background: theme.default_mode === m ? "rgba(201,165,90,0.1)" : "transparent",
-                    color: theme.default_mode === m ? "#C9A55A" : "rgba(255,255,255,0.4)",
-                    cursor: "pointer", fontSize: 12,
-                    fontFamily: "var(--font-inter), Inter, sans-serif",
-                  }}
-                >
-                  {m === "dark" ? <Moon size={12} /> : <Sun size={12} />}
-                  {m.charAt(0).toUpperCase() + m.slice(1)}
-                </button>
-              ))}
-            </div>
-          </div>
 
           {/* Color groups */}
           {COLOR_GROUPS.map(group => (

@@ -5,9 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { ThemeToggle } from "./ThemeToggle";
+import { usePathname } from "next/navigation";
+import { MoreLinks } from "./MoreLinks";
 import { useIdentity } from "@/context/identity";
-import { STUDIO_URL } from "@/lib/utils";
 
 type Lang = "EN" | "HI" | "PA";
 
@@ -45,21 +45,6 @@ function scrollToSection(sectionId: string) {
   if (el) el.scrollIntoView({ behavior: "smooth" });
 }
 
-function useLogoSrc(darkFallback: string, lightFallback: string) {
-  const { identity } = useIdentity();
-  const dark  = identity?.logo_dark_url  ?? darkFallback;
-  const light = identity?.logo_light_url ?? lightFallback;
-  const [src, setSrc] = useState(dark);
-  useEffect(() => {
-    const update = () =>
-      setSrc(document.documentElement.getAttribute("data-theme") === "light" ? light : dark);
-    update();
-    const obs = new MutationObserver(update);
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => obs.disconnect();
-  }, [dark, light]);
-  return src;
-}
 
 function useLiveTime() {
   const [time, setTime] = useState("");
@@ -244,7 +229,8 @@ export const Navbar = ({
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { identity } = useIdentity();
-  const logoSrc = useLogoSrc("/dark_mode_logo.png", "/dark_mode_logo.png");
+  const logoSrc = identity?.logo_dark_url ?? "/dark_mode_logo.png";
+  const pathname = usePathname();
   const dayDate = useDayDate();
   const displayName = identity?.display_name ?? ownerName ?? "MV Singh";
   const showLang = lang !== undefined && onLangChange !== undefined;
@@ -327,7 +313,7 @@ export const Navbar = ({
         </div>
 
         {/* Center: Desktop nav links */}
-        <div className="hidden md:flex" style={{ alignItems: "center", gap: 36 }}>
+        <div className="hidden xl:flex" style={{ alignItems: "center", gap: 36 }}>
           {links.map((l) => {
             const isActive = l.href === activeSectionHref;
             if (mode === "portfolio" && "sectionId" in l) {
@@ -343,7 +329,7 @@ export const Navbar = ({
                 </button>
               );
             }
-            if (mode === "main" && l.href in HUB_SECTION_MAP) {
+            if (mode === "main" && pathname === "/" && l.href in HUB_SECTION_MAP) {
               return (
                 <button
                   key={l.href}
@@ -372,20 +358,21 @@ export const Navbar = ({
           {/* Studio link intentionally removed */}
         </div>
 
-        {/* Right: Time+Location | Language (landing only) | Theme */}
-        <div className="hidden md:flex" style={{ alignItems: "center", gap: 12 }}>
+        {/* Right: Time+Location | Language (landing only) | More links */}
+        <div className="hidden xl:flex" style={{ alignItems: "center", gap: 12 }}>
           <LiveClock style={mutedStyle} />
 
           {showLang && <LangDropdown lang={lang} onLangChange={onLangChange} />}
 
-          <ThemeToggle />
+          <MoreLinks />
         </div>
 
         {/* Mobile: hamburger */}
         <button
-          className="md:hidden"
+          className="xl:hidden"
           onClick={() => setMenuOpen(v => !v)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
           style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-primary)", padding: 4, zIndex: 201 }}
         >
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -404,7 +391,7 @@ export const Navbar = ({
               position: "fixed", inset: 0, zIndex: 200,
               background: "var(--bg-primary)",
               display: "flex", flexDirection: "column",
-              padding: "22px 28px 40px",
+              padding: "22px 28px 40px", overflowY: "auto",
             }}
           >
             {/* Top row */}
@@ -457,7 +444,7 @@ export const Navbar = ({
                       >
                         {l.label}
                       </button>
-                    ) : mode === "main" && l.href in HUB_SECTION_MAP ? (
+                    ) : mode === "main" && pathname === "/" && l.href in HUB_SECTION_MAP ? (
                       <button
                         onClick={() => {
                           setMenuOpen(false);
@@ -500,12 +487,12 @@ export const Navbar = ({
               </motion.div>
             </div>
 
-            {/* Bottom: lang + time + theme */}
+            {/* Bottom: lang + time + more links */}
             <div style={{ borderTop: "1px solid color-mix(in srgb, var(--gold-border) 20%, transparent)", paddingTop: 20, display: "flex", flexDirection: "column", gap: 14 }}>
               {showLang && <LangDropdown lang={lang} onLangChange={onLangChange} mobile />}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <LiveClock style={mutedStyle} />
-                <ThemeToggle />
+                <MoreLinks onNavigate={() => setMenuOpen(false)} />
               </div>
             </div>
           </motion.div>

@@ -6,6 +6,7 @@
 
 @layer base {
   :root {
+    color-scheme: dark;
     /* Hub design tokens — overridden at runtime by ecosystem_theme loader */
     --bg-primary: #0A0A0A;
     --bg-secondary: #111827;
@@ -78,54 +79,7 @@
     --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* .light kept as alias so any leftover class-based toggles still work */
-  .light,
-  [data-theme="light"] {
-    --background: 210 20% 98%;
-    --foreground: 220 14% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 220 14% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 14% 10%;
-    --primary: 38 55% 38%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 216 10% 60%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 210 20% 94%;
-    --muted-foreground: 220 9% 42%;
-    --accent: 40 49% 48%;
-    --accent-foreground: 0 0% 100%;
-    --border: 220 16% 88%;
-    --input: 220 16% 88%;
-    --ring: 38 55% 38%;
-    --brand-cyan: 38 55% 38%;
-    --brand-violet: 40 40% 32%;
-    --brand-pink: 40 49% 48%;
-    --surface-1: 210 20% 96%;
-    --surface-2: 210 18% 92%;
-    --gradient-brand: linear-gradient(135deg, hsl(38 55% 38%) 0%, hsl(40 49% 48%) 48%, hsl(216 10% 60%) 100%);
-    --gradient-glow: radial-gradient(60% 60% at 50% 0%, hsl(38 55% 38% / 0.15) 0%, transparent 70%);
-    --shadow-glow: 0 0 60px -16px hsl(38 55% 38% / 0.35);
-    --gradient-text: linear-gradient(180deg, hsl(220 14% 10%) 0%, hsl(220 9% 42%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100% / 0.9) 0%, hsl(210 20% 96% / 0.86) 100%);
-    --shadow-card: 0 1px 0 0 hsl(220 14% 10% / 0.05) inset, 0 28px 70px -42px hsl(220 20% 30% / 0.25);
-    /* Hub tokens */
-    --bg-primary: #F8FAFC;
-    --bg-secondary: #F1F5F9;
-    --gold-primary: #B8860B;
-    --gold-highlight: #9C7A35; /* darkened — #DAA520 fails contrast on white */
-    --gold-border: #8B6914;
-    --silver: #374151;
-    --text-primary: #111827;
-    --text-muted: #374151;
-    --bg-nav: rgba(248, 250, 252, 0.95);
-    --bg-subtle: rgba(0, 0, 0, 0.04);
-    --border-subtle: rgba(0, 0, 0, 0.1);
-    --nav-border: rgba(139, 105, 20, 0.5);
-    --nav-shadow: 0 2px 20px rgba(0, 0, 0, 0.09), 0 1px 0 rgba(139, 105, 20, 0.2);
-    --hero-glow-opacity: 14%;
-    --hero-glow-opacity-2: 10%;
-  }
+
 
   /* Monochromatic grey — desaturated dark */
   .mono-grey {

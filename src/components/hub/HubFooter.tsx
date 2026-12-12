@@ -24,8 +24,8 @@ export function HubFooter({ lang = "EN", style }: HubFooterProps) {
 
   return (
     <footer style={{
-      display: "flex", justifyContent: "space-between", alignItems: "center",
-      padding: "16px 32px",
+      display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12,
+      padding: "16px clamp(16px, 4vw, 32px)",
       fontFamily: "var(--font-inter), Inter, system-ui, sans-serif",
       fontSize: 11, color: "var(--text-muted)", letterSpacing: "0.1em",
       borderTop: "1px solid color-mix(in srgb, var(--gold-border) 18%, transparent)",

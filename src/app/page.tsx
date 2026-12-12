@@ -192,10 +192,7 @@ function HeroSection({ lang, ready }: { lang: Lang; ready: boolean }) {
       </div>
       */}
 
-      {/* Background illustration — looping video, layered above the jet-black
-          backdrop with a "screen" blend so its black pixels stay invisible
-          against HERO_BG and only the bright content shows through; the
-          section background itself stays pure black underneath. */}
+      {/* Preserve the artwork's native contrast and framing on larger screens. */}
       <video
         aria-hidden
         autoPlay
@@ -203,14 +200,13 @@ function HeroSection({ lang, ready }: { lang: Lang; ready: boolean }) {
         muted
         playsInline
         preload="auto"
-        className="object-cover sm:object-contain"
+        className="object-cover object-[65%_center] sm:object-contain sm:object-center"
         style={{
           position: "absolute", inset: 0, zIndex: 1,
           width: "100%", height: "100%",
-          mixBlendMode: "screen",
         }}
       >
-        <source src="/video/final-bg-animation.mp4" type="video/mp4" />
+        <source src="/video/Final_BG_Animation_HD.mp4" type="video/mp4" />
       </video>
 
       {/* Floating gold particles — above the video */}
@@ -320,10 +316,10 @@ function HeroSection({ lang, ready }: { lang: Lang; ready: boolean }) {
         />
       </motion.div>
 {/* By Mv Singh */}
-      {/* Dark scrim — darkens the video/particles only; sits below the copy (zIndex 4) so text stays clear */}
+      {/* Shade the copy area while keeping the artwork on the right clear. */}
       <div aria-hidden style={{
         position: "absolute", inset: 0, zIndex: 3,
-        background: "#000000", opacity: 0.35,
+        background: "linear-gradient(90deg, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.28) 36%, rgba(0,0,0,0.06) 62%, rgba(0,0,0,0.02) 100%)",
         pointerEvents: "none",
       }} />
     </section>

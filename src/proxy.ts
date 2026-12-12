@@ -13,6 +13,11 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const host = request.headers.get("host") ?? "";
 
+  // Health probes must reach the route handler on every host, including Studio.
+  if (pathname === "/health") {
+    return NextResponse.next();
+  }
+
   // robots.txt is a root-only Next.js convention — there's no nested
   // app/studio/robots.ts equivalent to the app/studio/sitemap.ts trick below
   // (confirmed: Next.js silently generates no route for one). Without this,

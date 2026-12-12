@@ -124,14 +124,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="en"
-      data-theme={theme?.default_mode ?? "dark"}
+      data-theme="dark"
       className={`${cinzel.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
       <head>
         {cssVars && <style>{`@layer ecosystem-theme { :root { ${cssVars} } }`}</style>}
-        {/* Prevent flash of wrong theme — reads localStorage before first paint */}
-        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('mv-theme')||localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');}else if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}else if(t==='system'||!t){var d=window.matchMedia('(prefers-color-scheme:dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light');}}catch(e){}` }} />
         {/* Person structured data — helps search engines resolve "Manvir Singh" / "MV Singh" / "mvsingh" to this site as one entity */}
         <script
           type="application/ld+json"

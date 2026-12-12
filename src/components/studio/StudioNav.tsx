@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X } from "lucide-react";
-import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { GOLD, WHITE, FONT_H, FONT_B } from "./shared";
 
 const LINKS = [
@@ -50,11 +49,9 @@ export function StudioNav() {
               {l.label}
             </a>
           ))}
-          <ThemeToggle />
         </div>
 
         <div className="flex md:hidden" style={{ alignItems: "center", gap: 8 }}>
-          <ThemeToggle />
           <button
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen(o => !o)}

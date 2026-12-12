@@ -1,28 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import Image from "next/image";
 
-function useLogoSrc() {
-  const [src, setSrc] = useState("/dark_mode_logo.png");
-  useEffect(() => {
-    const update = () =>
-      setSrc(document.documentElement.getAttribute("data-theme") === "light"
-        ? "/dark_mode_logo.png"
-        : "/dark_mode_logo.png");
-    update();
-    const obs = new MutationObserver(update);
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => obs.disconnect();
-  }, []);
-  return src;
-}
-
 export default function NotFound() {
   const router = useRouter();
-  const logoSrc = useLogoSrc();
+  const logoSrc = "/dark_mode_logo.png";
 
   return (
     <main style={{

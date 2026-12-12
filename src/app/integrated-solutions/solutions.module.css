@@ -1,0 +1,67 @@
+.page { color: var(--text-primary); font-family: var(--font-body), var(--font-inter), sans-serif; }
+.page h1, .page h2, .page h3, .page p { margin: 0; }
+.page h1, .page h2 { font-family: var(--font-heading), var(--font-cinzel), serif; font-weight: 400; }
+.page h2 { font-size: clamp(27px, 3.3vw, 42px); line-height: 1.3; }
+.page a { text-decoration: none; }
+.page a:focus-visible { outline: 2px solid var(--gold-highlight); outline-offset: 6px; }
+.hero, .services, .process, .contact { padding: 90px max(24px, calc((100vw - 1160px) / 2)); }
+.hero { min-height: 690px; display: grid; grid-template-columns: 1fr 240px; gap: 64px; align-items: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--border-subtle); background: radial-gradient(ellipse at 90% 35%, color-mix(in srgb, var(--gold-primary) 9%, transparent), transparent 60%); }
+.heroCopy, .heroNote { position: relative; z-index: 1; }
+.eyebrow { color: var(--gold-primary); text-transform: uppercase; letter-spacing: .18em; font-size: 10px; line-height: 1.7; font-weight: 500; }
+.hero .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
+.eyebrow > span { width: 24px; height: 1px; background: var(--gold-primary); }
+.hero h1 { font-size: clamp(35px, 4.4vw, 60px); line-height: 1.22; letter-spacing: -.025em; }
+.hero h1 em { color: var(--gold-highlight); font-style: normal; }
+.lead { margin-top: 30px !important; font-size: 18px; }
+.intro { max-width: 500px; margin-top: 15px !important; font-size: 14px; line-height: 1.9; color: var(--text-muted); }
+.actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 34px; }
+.primaryButton, .textLink { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; }
+.primaryButton { padding: 15px 22px; background: var(--gold-primary); color: var(--bg-primary); border: 1px solid var(--gold-primary); transition: background .2s; }
+.primaryButton:hover { background: var(--gold-highlight); }
+.textLink { color: var(--silver); padding: 12px 0; }
+.textLink:hover { color: var(--gold-highlight); }
+.heroNote { border-left: 1px solid var(--gold-border); padding-left: 30px; }
+.heroNote > span { text-transform: uppercase; letter-spacing: .15em; font-size: 9px; color: var(--text-muted); }
+.heroNote p { font-family: var(--font-heading), serif; color: var(--gold-highlight); font-size: 24px; line-height: 1.8; margin-top: 20px; }
+.noteLine { margin-top: 24px; width: 40px; height: 1px; background: var(--gold-border); }
+.orbits { position: absolute; width: 650px; height: 650px; right: -270px; top: -100px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--gold-border) 16%, transparent); pointer-events: none; }
+.orbits span { position: absolute; inset: 55px; border-radius: 50%; border: inherit; }
+.orbits span:nth-child(2) { inset: 110px; }
+.orbits span:nth-child(3) { inset: 165px; }
+.services, .process { scroll-margin-top: 85px; }
+.sectionHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 40px; }
+.sectionHeading h2 { margin-top: 15px; }
+.sectionHeading > p { font-size: 12px; line-height: 1.8; color: var(--text-muted); }
+.serviceGrid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border-subtle); border-left: 1px solid var(--border-subtle); }
+.serviceCard { padding: 28px 24px 32px; border-right: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); background: var(--bg-subtle); }
+.cardTop { display: flex; align-items: center; justify-content: space-between; color: var(--gold-primary); margin-bottom: 42px; }
+.cardTop span { font-size: 10px; letter-spacing: .1em; opacity: .65; }
+.serviceCard h3 { font-size: 16px; line-height: 1.5; font-weight: 500; }
+.serviceCard p { font-size: 12px; line-height: 1.9; color: var(--text-muted); margin-top: 12px; }
+.serviceCard .cardDescription { color: var(--silver); margin-top: 18px; }
+.referral { margin: 0 max(24px, calc((100vw - 1160px) / 2)); padding: 55px 60px; border: 1px solid var(--gold-border); display: grid; grid-template-columns: 260px 1fr; gap: 60px; align-items: center; background: radial-gradient(ellipse at left center, color-mix(in srgb, var(--gold-primary) 10%, transparent), transparent 70%); }
+.discount { padding-right: 45px; border-right: 1px solid var(--gold-border); color: var(--gold-highlight); }
+.discount > span { font-family: var(--font-heading), serif; font-size: 110px; line-height: 1; }
+.discount small { font-size: 44px; }
+.discount p { margin-top: 18px; font-size: 9px; letter-spacing: .16em; }
+.referral h2 { margin-top: 14px; font-size: clamp(26px, 3vw, 37px); }
+.referral h2 + p { color: var(--silver); font-size: 13px; line-height: 1.8; margin-top: 20px; max-width: 450px; }
+.referralHow { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-subtle); }
+.referralHow span { color: var(--gold-highlight); font-size: 11px; }
+.referralHow p { font-size: 12px; line-height: 1.8; color: var(--text-muted); margin-top: 8px; }
+.steps { padding: 0; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 42px; }
+.steps li { padding-top: 24px; border-top: 1px solid var(--gold-border); }
+.stepNumber { font-size: 12px; color: var(--gold-primary); }
+.steps h3 { font-size: 17px; font-weight: 500; margin-top: 24px; }
+.steps p, .policies p { font-size: 12px; color: var(--text-muted); line-height: 1.9; margin-top: 12px; }
+.policies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 42px; padding-top: 35px; margin-top: 50px; border-top: 1px solid var(--border-subtle); }
+.policies svg { color: var(--gold-primary); margin-bottom: 15px; }
+.policies h3 { font-size: 13px; font-weight: 500; }
+.contact { border-top: 1px solid var(--border-subtle); text-align: center; background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--gold-primary) 8%, transparent), transparent 65%); }
+.contact h2 { margin-top: 24px; font-size: clamp(30px, 4vw, 50px); }
+.contact > p:not(.eyebrow) { margin-top: 20px; color: var(--text-muted); font-size: 13px; }
+.phone { display: inline-flex; align-items: center; gap: 20px; color: var(--gold-highlight); font-size: clamp(25px, 4vw, 42px); margin-top: 35px; padding-bottom: 15px; border-bottom: 1px solid var(--gold-border); }
+.phone:hover { color: var(--text-primary); }
+.contactNote { display: block; font-size: 11px; color: var(--text-muted); margin-top: 20px; }
+@media (max-width: 1000px) { .hero { grid-template-columns: 1fr; gap: 40px; min-height: auto; } .heroNote { display: none; } .serviceGrid { grid-template-columns: repeat(2, 1fr); } .referral { grid-template-columns: 200px 1fr; gap: 35px; padding: 40px 30px; } .discount { padding-right: 20px; } .discount > span { font-size: 90px; } }
+@media (max-width: 600px) { .hero, .services, .process, .contact { padding: 64px 24px; } .hero { padding-top: 50px; } .hero h1 { font-size: 35px; } .hero .eyebrow { font-size: 9px; letter-spacing: .13em; } .sectionHeading { display: block; } .sectionHeading > p { margin-top: 18px; } .serviceGrid { grid-template-columns: 1fr; } .serviceCard { padding: 26px; } .cardTop { margin-bottom: 25px; } .referral { grid-template-columns: 1fr; gap: 30px; padding: 32px 24px; } .discount { border-right: 0; border-bottom: 1px solid var(--gold-border); padding: 0 0 26px; } .discount > span { font-size: 85px; } .steps, .policies { grid-template-columns: 1fr; gap: 30px; } .steps h3 { margin-top: 16px; } .phone { gap: 14px; } }

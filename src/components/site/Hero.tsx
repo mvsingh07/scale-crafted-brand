@@ -145,7 +145,7 @@ export const Hero = ({ profile }: HeroProps = {}) => {
           pointerEvents: "none",
         }}
       >
-        <source src="/video/1080p.mp4" type="video/mp4" />
+        <source src="/video/Final_BG_Animation_HD.mp4" type="video/mp4" />
       </video>
 
       {/* Ambient glows */}
