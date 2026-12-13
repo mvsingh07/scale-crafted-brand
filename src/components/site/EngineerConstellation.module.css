@@ -1,0 +1,53 @@
+.card {
+  overflow: hidden;
+  border: 1px solid #9c7a354d;
+  border-radius: 2rem;
+  background: radial-gradient(ellipse at 50% 40%, #211b11 0%, #0a0a0a 65%);
+  color: #c7cdd6;
+  box-shadow: 0 28px 80px -40px #000;
+}
+.heading { display: flex; justify-content: space-between; gap: 16px; padding: 28px 28px 0; }
+.kicker, .index, .hint, .nodeNumber { font-family: var(--font-inter), sans-serif; font-size: 9px; letter-spacing: 0.17em; }
+.kicker { color: #c9a55a; }
+.index { color: #9c7a35; }
+.diagram { position: relative; width: 100%; aspect-ratio: 448 / 400; }
+.diagram svg { display: block; width: 100%; height: 100%; }
+.node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 72px;
+  height: 62px;
+  border: 1px solid #9c7a3566;
+  border-radius: 12px;
+  background: #11100eee;
+  color: #e0c27a;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 200ms, box-shadow 200ms, background 200ms;
+}
+.nodeNumber { color: #9c7a35; font-size: 8px; }
+.node:hover, .node:focus-visible { outline: 2px solid #e0c27a; outline-offset: 4px; background: #211b11; box-shadow: 0 0 30px #c9a55226; }
+.caption { min-height: 148px; padding: 24px 28px; border-top: 1px solid #9c7a352e; }
+.title { margin: 0; font-family: var(--font-cinzel), serif; font-size: 21px; color: #f8fafc; }
+.detail { min-height: 40px; margin: 10px 0 12px; font-size: 13px; line-height: 1.6; color: #c7cdd6; }
+.hint { font-size: 8px; color: #9c7a35; }
+.orbit { transform-origin: 224px 200px; animation: orbit 80s linear infinite; }
+.signal { animation: signal 5s linear infinite; }
+.coreRing { transform-origin: 0 0; animation: orbit 40s linear infinite; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes signal { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .orbit, .signal, .coreRing { animation: none; }
+  .signal { stroke-dasharray: none; opacity: 0.3; }
+  .node { transition: none; }
+}
+@media (max-width: 380px) {
+  .node { width: 58px; height: 52px; font-size: 11px; }
+  .heading { padding: 24px 18px 0; }
+  .caption { padding: 24px 18px; }
+}

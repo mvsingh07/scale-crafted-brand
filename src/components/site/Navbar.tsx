@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { usePathname } from "next/navigation";
-import { MoreLinks } from "./MoreLinks";
+// import { MoreLinks } from "./MoreLinks";
 import { useIdentity } from "@/context/identity";
 
 type Lang = "EN" | "HI" | "PA";
@@ -364,7 +364,7 @@ export const Navbar = ({
 
           {showLang && <LangDropdown lang={lang} onLangChange={onLangChange} />}
 
-          <MoreLinks />
+          {/* <MoreLinks /> */}
         </div>
 
         {/* Mobile: hamburger */}
@@ -492,7 +492,7 @@ export const Navbar = ({
               {showLang && <LangDropdown lang={lang} onLangChange={onLangChange} mobile />}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <LiveClock style={mutedStyle} />
-                <MoreLinks onNavigate={() => setMenuOpen(false)} />
+                {/* <MoreLinks onNavigate={() => setMenuOpen(false)} /> */}
               </div>
             </div>
           </motion.div>
